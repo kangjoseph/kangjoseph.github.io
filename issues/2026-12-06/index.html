@@ -1,0 +1,431 @@
+
+
+
+
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="x-apple-disable-message-reformatting" />
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no" />
+  <title>suddenly i see.</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" />
+  
+  <script>
+    function openInNewWindow(url) {
+      if (!url) return;
+      var name = 'art_article_' + String(Date.now());
+      var feat =
+        'popup=yes,width=1200,height=800,scrollbars=yes,resizable=yes,menubar=yes,toolbar=yes,location=yes';
+      var w = window.open(url, name, feat);
+      if (!w) {
+        alert('팝업이 차단되었습니다. 팝업 차단을 해제해주세요.');
+        return;
+      }
+      try { w.opener = null; } catch (e) {}
+      try { w.focus(); } catch (e2) {}
+    }
+    function setSubscribeOpen(open) {
+      var panel = document.getElementById('subscribe-panel');
+      var toggle = document.getElementById('nav-subscribe');
+      if (!panel) return;
+      if (open) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+      if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        var input = panel.querySelector('input[name="email"]');
+        if (input) input.focus();
+      }
+    }
+  </script>
+  
+  <style>
+    body { margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #F0F0EB; color: #171717; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+    #subscribe-panel[hidden] { display: none !important; }
+    a { color: #171717; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+    .wc-title { word-break: keep-all; overflow-wrap: break-word; }
+    
+    a.wc-title:hover span { text-decoration: underline; text-underline-offset: 3px; }
+    
+    @media (min-resolution: 1.5dppx) and (max-resolution: 1.99dppx) {
+      .wc-ticks-tall { background: repeating-linear-gradient(90deg, #333333 0 0.8px, transparent 0.8px 4px) !important; }
+      .wc-ticks-short { background: repeating-linear-gradient(90deg, #777777 0 0.8px, transparent 0.8px 4px) !important; }
+    }
+    @media (min-resolution: 2dppx) {
+      .wc-ticks-tall { background: repeating-linear-gradient(90deg, #333333 0 0.5px, transparent 0.5px 4px) !important; }
+      .wc-ticks-short { background: repeating-linear-gradient(90deg, #777777 0 0.5px, transparent 0.5px 4px) !important; }
+    }
+    @media only screen and (max-width: 760px) {
+      .wc-outer { padding: 0 !important; }
+      .wc-card { width: 100% !important; max-width: 100% !important; border-left: 0 !important; border-right: 0 !important; }
+      .wc-pad { padding-left: 22px !important; padding-right: 22px !important; }
+      .wc-brand { font-size: 48px !important; line-height: 52px !important; }
+      .wc-nav { display: block !important; width: 100% !important; white-space: normal !important; text-align: left !important; padding: 8px 0 0 0 !important; }
+    }
+  </style>
+  <script>
+    function submitSignupStay(form) {
+      var input = form.querySelector('input[name="email"]');
+      var value = input ? String(input.value || '').replace(/^\s+|\s+$/g, '') : '';
+      var msg = form.querySelector('.signup-msg');
+      var action = form.getAttribute('action') || '';
+      if (!action) {
+        if (msg) msg.textContent = '';
+        return;
+      }
+      if (msg) msg.textContent = '신청 중…';
+      fetch(action, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'email=' + encodeURIComponent(value)
+      }).then(function () {
+        if (msg) msg.textContent = '신청되었습니다.';
+        if (input) input.value = '';
+      }).catch(function () {
+        if (msg) msg.textContent = '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      });
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.getElementById('nav-subscribe');
+      var closeBtn = document.getElementById('subscribe-close');
+      if (toggle) {
+        toggle.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var panel = document.getElementById('subscribe-panel');
+          setSubscribeOpen(!panel || panel.hasAttribute('hidden'));
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          setSubscribeOpen(false);
+        });
+      }
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') setSubscribeOpen(false);
+      });
+      function openSubscribeFromHash() {
+        if ((window.location.hash || '') === '#subscribe') setSubscribeOpen(true);
+      }
+      openSubscribeFromHash();
+      window.addEventListener('hashchange', openSubscribeFromHash);
+      var code = '';
+      try { code = new URLSearchParams(window.location.search).get('msg') || ''; } catch (e) {}
+      var text = '';
+      if (code === 'ok') text = '신청되었습니다.';
+      else if (code === 'duplicate') text = '이미 신청된 이메일입니다.';
+      else if (code === 'invalid' || code === 'error') text = '이메일 주소를 확인해 주세요.';
+      var notes = document.querySelectorAll('.signup-msg');
+      for (var i = 0; i < notes.length; i++) notes[i].textContent = text;
+      var forms = document.querySelectorAll('form[id^="signup-"]');
+      for (var f = 0; f < forms.length; f++) {
+        forms[f].addEventListener('submit', function (ev) {
+          var input = ev.target.querySelector('input[name="email"]');
+          var value = input ? String(input.value || '').replace(/^\s+|\s+$/g, '') : '';
+          var msg = ev.target.querySelector('.signup-msg');
+          if (!value) {
+            ev.preventDefault();
+            if (msg) msg.textContent = '';
+            return;
+          }
+          if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(value)) {
+            ev.preventDefault();
+            if (msg) msg.textContent = '이메일 주소를 확인해 주세요.';
+            return;
+          }
+          if (ev.target.getAttribute('data-signup-live') !== '1') {
+            ev.preventDefault();
+            if (msg) msg.textContent = '';
+            return;
+          }
+          ev.preventDefault();
+          submitSignupStay(ev.target);
+        });
+      }
+    });
+  </script>
+</head>
+<body style="margin:0; padding:0; width:100%; background-color:#F0F0EB; color:#171717;">
+  <div style="display:none; max-height:0; max-width:0; overflow:hidden; opacity:0; mso-hide:all; font-size:1px; line-height:1px; color:#F0F0EB;">2026.12.07 · 6</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F0F0EB" style="width:100%; background-color:#F0F0EB;">
+    <tr>
+      <td class="wc-outer" align="center" valign="top" style="padding:28px 12px 40px 12px;">
+        <!--[if mso]><table role="presentation" width="720" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->
+        <table role="presentation" class="wc-card container" align="center" width="720" cellpadding="0" cellspacing="0" border="0" bgcolor="#F0F0EB" style="width:100%; max-width:720px; margin:0 auto; text-align:left; background-color:#F0F0EB; border:1px solid #e0e0d8; border-radius:18px;">
+
+          <tr>
+            <td class="wc-pad" align="left" style="padding:28px 14px 0 14px; text-align:left;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="middle" width="100%" style="font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:12px; line-height:18px; font-weight:400; color:#171717;">2026.12.07</td>
+                  <td class="wc-nav" align="right" valign="middle" width="1" style="white-space:nowrap; padding-left:16px; font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; letter-spacing:0.08em;">
+                    <a href="../../" style="text-decoration:none; font-weight:500; font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; letter-spacing:0.08em; color:#2444D8; margin-left:0;">TODAY</a>
+                    <a href="../../archive/" style="text-decoration:none; font-weight:500; font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; letter-spacing:0.08em; color:#171717; margin-left:14px;">ARCHIVE</a>
+                    
+                    <button type="button" id="nav-subscribe" aria-expanded="false" aria-controls="subscribe-panel" style="appearance:none; -webkit-appearance:none; background:transparent; border:0; padding:0; margin:0 0 0 14px; font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; letter-spacing:0.08em; font-weight:500; color:#2444D8; cursor:pointer;">SUBSCRIBE ↗</button>
+                    
+                  </td>
+                </tr>
+              </table>
+              
+              <div id="subscribe" style="margin:0; padding:0; font-size:0; line-height:0;">
+                <div id="subscribe-panel" hidden style="margin:12px 0 0 0; padding:14px 16px 12px; font-size:14px; line-height:20px; background:rgba(255,255,255,0.62); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(23,23,23,0.1);">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:11px; line-height:14px; letter-spacing:0.14em; font-weight:400; color:#2444D8;">SUBSCRIBE</td>
+                      <td align="right"><button type="button" id="subscribe-close" aria-label="닫기" style="appearance:none; -webkit-appearance:none; background:transparent; border:0; padding:0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:18px; line-height:18px; color:#5c5c56; cursor:pointer;">×</button></td>
+                    </tr>
+                  </table>
+                  <p style="margin:8px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:14px; line-height:20px; font-weight:400; color:#171717;">국내외 주요 미술 소식을 이메일로 만나보세요.</p>
+                  
+              <form id="signup-nav" method="post" action="https://script.google.com/macros/s/AKfycbxqu_QnX3e7NEakt-k4yTePrU6wm_GHrbYa869zKY824iqR_CAfuvsQNzgZTIhRAdda2g/exec" data-signup-live="1" target="signup-result-frame" style="margin:12px 0 0 0;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                  <td style="padding:0;">
+                    <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" style="width:280px; max-width:62vw; height:40px; padding:0 12px; border:1px solid #d7d7d0; border-radius:0; background:#ffffff; color:#171717; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:14px; font-weight:400; box-sizing:border-box;" />
+                  </td>
+                  <td style="padding:0;">
+                    <button type="submit" style="height:40px; padding:0 16px; border:0; border-radius:0; background:#2444D8; color:#ffffff; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:13px; font-weight:500; cursor:pointer;">구독 신청 →</button>
+                  </td>
+                </tr></table>
+                <p class="signup-msg" style="margin:8px 0 0 0; min-height:18px; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:13px; line-height:18px; font-weight:400; color:#171717;"></p>
+              </form>
+
+                </div>
+              </div>
+              
+              
+              <h1 class="wc-brand" style="margin:16px 0 0 0; font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:54px; line-height:58px; font-weight:700; letter-spacing:-0.05em; color:#171717;">suddenly i see.</h1>
+              
+              <p style="margin:12px 0 0 0; font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:16px; line-height:22px; font-weight:400; color:#171717;">Art &amp; Visual Culture, Curated. | <span style="font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;">오늘 주목할 미술과 디자인</span></p>
+              
+            </td>
+          </tr>
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td style="padding:36px 0 0 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#E4E6DF" style="width:100%; background-color:#E4E6DF;">
+                <tr>
+                  <td class="wc-pad" align="left" valign="middle" bgcolor="#E4E6DF" style="padding:10px 14px; background-color:#E4E6DF;">
+                    <span style="font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:15px; line-height:20px; font-weight:700; color:#30332D;">기타</span>
+                  </td>
+                  <td class="wc-pad" align="right" valign="middle" bgcolor="#E4E6DF" style="padding:10px 14px; background-color:#E4E6DF; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:13px; line-height:18px; font-weight:500; color:#5C6158; white-space:nowrap;">6건</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          
+          
+          
+          
+          <tr>
+            <td class="wc-pad" align="left" style="padding:0 14px; text-align:left;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="wc-num" width="38" valign="top" style="width:38px; padding:20px 0 0 0; font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:12px; line-height:20px; font-weight:400; color:#171717;">01</td>
+                  <td valign="top" align="left" style="padding:20px 0 0 0; text-align:left; ">
+                    <a class="wc-title" href="https://www.womennews.co.kr/news/articleView.html?idxno=285337" onclick="openInNewWindow('https://www.womennews.co.kr/news/articleView.html?idxno=285337'); return false;" target="_blank" style="font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:20px; line-height:28px; font-weight:500; color:#191919; text-decoration:none; word-break:keep-all; overflow-wrap:break-word;"><span style="color:#191919; text-decoration:none;">세계 미술계 ‘파워 100’ 오른 한국 여성들</span></a>
+                    
+                    <div style="margin:10px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; font-weight:400; color:#5c5c56;"><span style="color:#171717;">여성신문</span><span style="color:#8a8a84;">&nbsp;&nbsp;·&nbsp;&nbsp;</span>12.05</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          
+          
+          
+          
+          <tr>
+            <td class="wc-pad" align="left" style="padding:0 14px; text-align:left;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="wc-num" width="38" valign="top" style="width:38px; padding:20px 0 0 0; border-top:1px solid #CDD0C7; font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:12px; line-height:20px; font-weight:400; color:#171717;">02</td>
+                  <td valign="top" align="left" style="padding:20px 0 0 0; text-align:left; border-top:1px solid #CDD0C7; ">
+                    <a class="wc-title" href="https://www.hankookilbo.com/news/article/A2026120315410005970?did=NA" onclick="openInNewWindow('https://www.hankookilbo.com/news/article/A2026120315410005970?did=NA'); return false;" target="_blank" style="font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:20px; line-height:28px; font-weight:500; color:#191919; text-decoration:none; word-break:keep-all; overflow-wrap:break-word;"><span style="color:#191919; text-decoration:none;">지역출판사 약진 도드라진 편집 부문… 여러 저자·주제 조직한 책들 눈에 띄어-문화ㅣ한국일보</span></a>
+                    
+                    <div style="margin:10px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; font-weight:400; color:#5c5c56;"><span style="color:#171717;">한국일보</span><span style="color:#8a8a84;">&nbsp;&nbsp;·&nbsp;&nbsp;</span>12.05</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          
+          
+          
+          
+          <tr>
+            <td class="wc-pad" align="left" style="padding:0 14px; text-align:left;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="wc-num" width="38" valign="top" style="width:38px; padding:20px 0 0 0; border-top:1px solid #CDD0C7; font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:12px; line-height:20px; font-weight:400; color:#171717;">03</td>
+                  <td valign="top" align="left" style="padding:20px 0 0 0; text-align:left; border-top:1px solid #CDD0C7; ">
+                    <a class="wc-title" href="https://www.seegreatart.art/robert-pruitt-portraits-at-contemporary-arts-museum-houston/" onclick="openInNewWindow('https://www.seegreatart.art/robert-pruitt-portraits-at-contemporary-arts-museum-houston/'); return false;" target="_blank" style="font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:20px; line-height:28px; font-weight:500; color:#191919; text-decoration:none; word-break:keep-all; overflow-wrap:break-word;"><span style="color:#191919; text-decoration:none;">휴스턴 현대미술관에 있는 로버트 프루이트의 초상화들</span></a>
+                    
+                    <div style="margin:10px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; font-weight:400; color:#5c5c56;"><span style="color:#171717;">See Great Art</span><span style="color:#8a8a84;">&nbsp;&nbsp;·&nbsp;&nbsp;</span>12.05</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          
+          
+          
+          
+          <tr>
+            <td class="wc-pad" align="left" style="padding:0 14px; text-align:left;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="wc-num" width="38" valign="top" style="width:38px; padding:20px 0 0 0; border-top:1px solid #CDD0C7; font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:12px; line-height:20px; font-weight:400; color:#171717;">04</td>
+                  <td valign="top" align="left" style="padding:20px 0 0 0; text-align:left; border-top:1px solid #CDD0C7; ">
+                    <a class="wc-title" href="https://www.linkedin.com/posts/the-manila-times_contemporary-art-explores-and-questions-ai-activity-7535100176768827393-5FSU" onclick="openInNewWindow('https://www.linkedin.com/posts/the-manila-times_contemporary-art-explores-and-questions-ai-activity-7535100176768827393-5FSU'); return false;" target="_blank" style="font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:20px; line-height:28px; font-weight:500; color:#191919; text-decoration:none; word-break:keep-all; overflow-wrap:break-word;"><span style="color:#191919; text-decoration:none;">아트 바젤 페어에서 현대 미술이 인공지능을 탐구하고 질문합니다. 이번 주 아트 바젤 마이애미 비치에서 전시되는 작품들 중에는 미세한 생명체를 연상시키는 자수 작품들이 있습니다. | 마닐라 타임스</span></a>
+                    
+                    <div style="margin:10px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; font-weight:400; color:#5c5c56;"><span style="color:#171717;">LinkedIn</span><span style="color:#8a8a84;">&nbsp;&nbsp;·&nbsp;&nbsp;</span>12.06</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          
+          
+          
+          
+          <tr>
+            <td class="wc-pad" align="left" style="padding:0 14px; text-align:left;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="wc-num" width="38" valign="top" style="width:38px; padding:20px 0 0 0; border-top:1px solid #CDD0C7; font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:12px; line-height:20px; font-weight:400; color:#171717;">05</td>
+                  <td valign="top" align="left" style="padding:20px 0 0 0; text-align:left; border-top:1px solid #CDD0C7; ">
+                    <a class="wc-title" href="https://www.streetinsider.com/PRNewswire/Bukhara+Biennial+2027+to+Bring+Together+Contemporary+Art+and+Uzbekistans+Cultural+Heritage/27440956.html" onclick="openInNewWindow('https://www.streetinsider.com/PRNewswire/Bukhara+Biennial+2027+to+Bring+Together+Contemporary+Art+and+Uzbekistans+Cultural+Heritage/27440956.html'); return false;" target="_blank" style="font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:20px; line-height:28px; font-weight:500; color:#191919; text-decoration:none; word-break:keep-all; overflow-wrap:break-word;"><span style="color:#191919; text-decoration:none;">부하라 비엔날레 2027, 현대 미술과 우즈베키스탄 문화유산의 만남</span></a>
+                    
+                    <div style="margin:10px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; font-weight:400; color:#5c5c56;"><span style="color:#171717;">StreetInsider</span><span style="color:#8a8a84;">&nbsp;&nbsp;·&nbsp;&nbsp;</span>12.05</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          
+          
+          
+          
+          <tr>
+            <td class="wc-pad" align="left" style="padding:0 14px; text-align:left;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="wc-num" width="38" valign="top" style="width:38px; padding:20px 0 0 0; border-top:1px solid #CDD0C7; font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:12px; line-height:20px; font-weight:400; color:#171717;">06</td>
+                  <td valign="top" align="left" style="padding:20px 0 0 0; text-align:left; border-top:1px solid #CDD0C7; ">
+                    <a class="wc-title" href="https://whitehotmagazine.com/articles/on-paintings-of-kuldeep-singh/8224" onclick="openInNewWindow('https://whitehotmagazine.com/articles/on-paintings-of-kuldeep-singh/8224'); return false;" target="_blank" style="font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:20px; line-height:28px; font-weight:500; color:#191919; text-decoration:none; word-break:keep-all; overflow-wrap:break-word;"><span style="color:#191919; text-decoration:none;">그리움의 구현: 쿨딥 싱의 회화에 대하여</span></a>
+                    
+                    <div style="margin:10px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:12px; line-height:16px; font-weight:400; color:#5c5c56;"><span style="color:#171717;">Whitehot</span><span style="color:#8a8a84;">&nbsp;&nbsp;·&nbsp;&nbsp;</span>12.06</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          
+          
+
+          <tr>
+            <td style="padding:28px 0 0 0; font-size:0; line-height:0;">&nbsp;</td>
+          </tr>
+          
+          <tr>
+            <td class="wc-pad" bgcolor="#E4E4DC" style="padding:22px 14px 20px 14px; background-color:#E4E4DC;">
+              <p style="margin:0; font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:11px; line-height:14px; letter-spacing:0.14em; font-weight:400; color:#2444D8;">SUBSCRIBE</p>
+              <p style="margin:8px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:14px; line-height:20px; font-weight:400; color:#171717;">국내외 주요 미술 소식을 이메일로 만나보세요.</p>
+              
+              <form id="signup-bottom" method="post" action="https://script.google.com/macros/s/AKfycbxqu_QnX3e7NEakt-k4yTePrU6wm_GHrbYa869zKY824iqR_CAfuvsQNzgZTIhRAdda2g/exec" data-signup-live="1" target="signup-result-frame" style="margin:12px 0 0 0;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                  <td style="padding:0;">
+                    <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" style="width:280px; max-width:62vw; height:40px; padding:0 12px; border:1px solid #d7d7d0; border-radius:0; background:#ffffff; color:#171717; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:14px; font-weight:400; box-sizing:border-box;" />
+                  </td>
+                  <td style="padding:0;">
+                    <button type="submit" style="height:40px; padding:0 16px; border:0; border-radius:0; background:#2444D8; color:#ffffff; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:13px; font-weight:500; cursor:pointer;">구독 신청 →</button>
+                  </td>
+                </tr></table>
+                <p class="signup-msg" style="margin:8px 0 0 0; min-height:18px; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:13px; line-height:18px; font-weight:400; color:#171717;"></p>
+              </form>
+
+            </td>
+          </tr>
+          <tr>
+            <td class="wc-pad" style="padding:14px 14px 8px 14px;">
+              <p style="margin:0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:11px; line-height:16px; font-weight:400; color:#5c5c56;">© 2026 suddenly i see. All rights reserved.</p>
+            </td>
+          </tr>
+
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+  
+  <iframe id="signup-result-frame" name="signup-result-frame" hidden title="구독 신청" aria-hidden="true" style="position:absolute;width:0;height:0;border:0;"></iframe>
+  
+</body>
+</html>
